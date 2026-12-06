@@ -1,4 +1,5 @@
 # Data Analyst Journey
+**Andi Sungkuruwira Batara Unru**
 
 **A 30-Week Structured Learning Program | December 2026 – June 2027**
 
