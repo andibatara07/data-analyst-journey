@@ -1,0 +1,14 @@
+# Data mentah (sampel kecil boleh, data besar atau sensitif jangan)
+data/raw/
+
+# Kredensial dan rahasia
+.env
+*.key
+credentials*.json
+
+# Berkas sistem dan editor
+.DS_Store
+Thumbs.db
+.vscode/
+__pycache__/
+.ipynb_checkpoints/
