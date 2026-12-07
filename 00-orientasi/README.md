@@ -88,7 +88,7 @@ Saya telah memahami konsep pengalihan input dan output menggunakan operator redi
 | `<` | Mengalihkan isi berkas atau sumber lain menjadi input suatu perintah. |
 | `>` | Mengalihkan output ke berkas dan mengganti isi sebelumnya (*overwrite*). |
 | `>>` | Menambahkan output ke bagian akhir berkas tanpa menghapus isi sebelumnya (*append*). |
-| `|` | Menghubungkan output suatu perintah sebagai input bagi perintah berikutnya (*pipeline*). |
+| `\|` | Menghubungkan output suatu perintah sebagai input bagi perintah berikutnya (*pipeline*). |
 
 Saya telah mempraktikkan penggunaan redirection dan pipeline untuk memproses data melalui beberapa perintah Bash.
 

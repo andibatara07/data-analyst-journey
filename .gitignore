@@ -19,3 +19,14 @@ secrets*.json
 # Private datasets
 data/raw/
 data/private/
+
+
+# Berkas sistem dan editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Python dan Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
