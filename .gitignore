@@ -17,9 +17,11 @@ secrets*.json
 *.sqlite3
 
 # Private datasets
-data/raw/
-data/private/
+**/data/raw/
+**/data/private/
 
+# Berkas kunci sementara Office (muncul saat file Excel atau Word dibuka)
+~$*
 
 # Berkas sistem dan editor
 .DS_Store
