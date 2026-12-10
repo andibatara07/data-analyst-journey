@@ -1,0 +1,25 @@
+let
+    Source = Folder.Files("E:\belajar-data\data-analyst-journey\01-spreadsheet\data\raw\penjualan"),
+    #"Filtered Hidden Files1" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),
+    #"Invoke Custom Function1" = Table.AddColumn(#"Filtered Hidden Files1", "Transform File", each #"Transform File"([Content])),
+    #"Renamed Columns1" = Table.RenameColumns(#"Invoke Custom Function1", {"Name", "Source.Name"}),
+    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns1", {"Source.Name", "Transform File"}),
+    #"Expanded Table Column1" = Table.ExpandTableColumn(#"Removed Other Columns1", "Transform File", Table.ColumnNames(#"Transform File"(#"Sample File"))),
+    #"Changed Type" = Table.TransformColumnTypes(#"Expanded Table Column1",{{"Source.Name", type text}, {"ID_Transaksi", type text}, {"Tanggal", type date}, {"Kode_Produk", type text}, {"Kota", type text}, {"Jumlah", Int64.Type}, {"Harga_Satuan", Int64.Type}, {"Diskon_Persen", Int64.Type}, {"Metode_Bayar", type text}}),
+    #"Menghapus kolom Source.Name" = Table.RemoveColumns(#"Changed Type",{"Source.Name"}),
+    #"Menghilangkan Spasi pada kolom Kota dan Kode_Produk" = Table.TransformColumns(#"Menghapus kolom Source.Name",{{"Kota", Text.Trim, type text}, {"Kode_Produk", Text.Trim, type text}}),
+    #"Membuat huruf kapital awal kalimat untuk kolom Kota" = Table.TransformColumns(#"Menghilangkan Spasi pada kolom Kota dan Kode_Produk",{{"Kota", Text.Proper, type text}}),
+    #"Membuat huruf kapital seluruh huruf pada kolom Kode_Produk" = Table.TransformColumns(#"Membuat huruf kapital awal kalimat untuk kolom Kota",{{"Kode_Produk", Text.Upper, type text}}),
+    #"Mengganti ejaan Kota yang salah pada kolom Kota" = Table.ReplaceValue(#"Membuat huruf kapital seluruh huruf pada kolom Kode_Produk","Pare Pare","Parepare",Replacer.ReplaceText,{"Kota"}),
+    #"Mengganti null menjadi 0 pada kolom Diskon_Persen" = Table.ReplaceValue(#"Mengganti ejaan Kota yang salah pada kolom Kota",null,0,Replacer.ReplaceValue,{"Diskon_Persen"}),
+    #"Mengganti null menjadi Tidak Tercatat" = Table.ReplaceValue(#"Mengganti null menjadi 0 pada kolom Diskon_Persen","","Tidak Tercatat",Replacer.ReplaceValue,{"Metode_Bayar"}),
+    #"Menghapus duplikat berdasarkan ID_Transaksi" = Table.Distinct(#"Mengganti null menjadi Tidak Tercatat", {"ID_Transaksi"}),
+    #"Menggabungkan queri Transaksi dan queri Produk" = Table.NestedJoin(#"Menghapus duplikat berdasarkan ID_Transaksi", {"Kode_Produk"}, produk, {"Kode_Produk"}, "produk", JoinKind.LeftOuter),
+    #"Menampilkan hanya 3 kolom dari queri Produk" = Table.ExpandTableColumn(#"Menggabungkan queri Transaksi dan queri Produk", "produk", {"Nama_Produk", "Kategori", "Harga_Modal"}, {"Nama_Produk", "Kategori", "Harga_Modal"}),
+    #"Menambahkan kolom Total_Kotor" = Table.AddColumn(#"Menampilkan hanya 3 kolom dari queri Produk", "Total_Kotor", each [Jumlah]*[Harga_Satuan]),
+    #"Menambahkan kolom Revenue" = Table.AddColumn(#"Menambahkan kolom Total_Kotor", "Revenue", each [Total_Kotor]*(100-[Diskon_Persen])/100),
+    #"Menambahkan kolom Profit" = Table.AddColumn(#"Menambahkan kolom Revenue", "Profit", each [Revenue]-[Jumlah]*[Harga_Modal]),
+    #"Menambahkan kolom Bulan" = Table.AddColumn(#"Menambahkan kolom Profit", "Bulan", each Date.StartOfMonth([Tanggal])),
+    #"Menyesuaikan tipe data tiap kolom" = Table.TransformColumnTypes(#"Menambahkan kolom Bulan",{{"Total_Kotor", Int64.Type}, {"Revenue", Int64.Type}, {"Profit", Int64.Type}, {"Bulan", type date}, {"Diskon_Persen", Int64.Type}})
+in
+    #"Menyesuaikan tipe data tiap kolom"
