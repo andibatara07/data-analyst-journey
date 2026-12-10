@@ -1,6 +1,6 @@
 # Catatan Kerja Modul 1: Lembar Maret
 
-**Proyek:** Analisis Penjualan Dummy Claude
+**Proyek:** Analisis Penjualan Dummy Claude  
 **Data:** 156 baris mentah  
 **Tanggal:** 10 Desember 2026
 
@@ -35,9 +35,13 @@ Untuk menjaga data mentah tetap tersedia, setiap kolom yang dibersihkan dibuatka
 
 ### 3.1. Kontribusi Revenue per Produk
 
-Flashdisk 32GB dan Tinta Printer Hitam memiliki kontribusi revenue yang hampir sama, masing-masing sebesar **17,5%**, dengan selisih nominal hanya **Rp1.750**. Keduanya disusul oleh Headset dengan kontribusi sebesar **14,9%**.
+Flashdisk 32GB memiliki kontribusi revenue terbesar sebesar **18,6%**, disusul Headset sebesar **17,3%**, dan Kertas A4 sebesar **13,6%**.
 
-Secara keseluruhan, tiga produk teratas menyumbang **49,9% dari total revenue**.
+Secara keseluruhan:
+- Tiga produk teratas menyumbang **49,5% dari total revenue**.
+- Enam produk teratas menyumbang **85,7% dari total revenue**.
+
+Temuan ini menunjukkan bahwa sebagian besar revenue terkonsentrasi pada sejumlah produk tertentu.
 
 ### 3.2. Perbandingan Kinerja Kategori Produk
 
@@ -63,7 +67,44 @@ Namun, analisis ini hanya mencakup satu bulan sehingga belum cukup untuk menyimp
 
 Perlu diperhatikan pula bahwa pembagian minggu pada Maret tidak seluruhnya memiliki rentang hari yang sama. Minggu ke-9 dan ke-14 hanya mencakup sebagian hari, yaitu 1–2 Maret dan 31 Maret. Oleh karena itu, perbandingan dengan minggu penuh perlu dilakukan secara hati-hati.
 
-## 4. Keterbatasan Analisis
+### 3.4. Perbandingan Kinerja Penjualan September–Oktober
 
-1. **Cakupan waktu:** Data hanya mencakup satu bulan dan merupakan data rekaan. Oleh karena itu, pola yang ditemukan belum dapat dianggap mewakili kondisi penjualan sepanjang tahun.
+Perbandingan September dan Oktober menunjukkan adanya peningkatan aktivitas transaksi, tetapi tidak diikuti peningkatan profitabilitas.
+
+| Indikator | September | Oktober | Perubahan |
+|---|---:|---:|---:|
+| Jumlah Transaksi | 170 | 235 | +38% |
+| Revenue | Rp46.565.100 | Rp51.338.400 | +10% |
+| Profit | Rp11.403.100 | Rp5.383.400 | -53% |
+| Rata-rata Diskon | 2,9% | 19,3% | +16,4 poin persentase |
+| Margin | 24,5% | 10,5% | -14 poin persentase |
+| Revenue per Transaksi | Rp273.900 | Rp218.500 | -20% |
+| Transaksi Merugi | 0 | 47 | +47 transaksi |
+
+Peningkatan jumlah transaksi sebesar 38% dan revenue sebesar 10% tidak sejalan dengan kinerja profitabilitas. Profit justru turun sebesar 53%, disertai penurunan margin dari 24,5% menjadi 10,5%.
+
+Pada periode yang sama, rata-rata diskon meningkat dari 2,9% menjadi 19,3%. Revenue per transaksi juga turun sekitar 20%, dari Rp273.900 menjadi Rp218.500. Selain itu, Oktober mencatatkan 47 transaksi merugi, sedangkan September tidak memiliki transaksi merugi.
+
+Temuan ini menunjukkan adanya kondisi ketika peningkatan volume transaksi tidak menghasilkan peningkatan profit yang sebanding.
+
+Namun, data hanya menunjukkan bahwa lonjakan transaksi **terjadi bersamaan dengan peningkatan diskon dan penurunan profitabilitas**. Data belum membuktikan bahwa diskon merupakan penyebab kenaikan transaksi ataupun penurunan profit. Data juga tidak menjelaskan apakah transaksi akan tetap meningkat tanpa pemberian diskon.
+
+Untuk menguji hubungan tersebut, diperlukan data tambahan, seperti jenis kampanye promosi, biaya promosi, serta informasi mengenai transaksi yang memperoleh diskon dan yang tidak memperoleh diskon.
+
+## 4. Asumsi Pengolahan Data
+
+Beberapa asumsi digunakan selama proses pembersihan dan pengolahan data:
+
+1. **Diskon kosong:** Sel kosong pada `Diskon_Persen` dianggap sebagai transaksi tanpa diskon dan diisi dengan nilai `0`.
+2. **Metode pembayaran kosong:** Sel kosong pada `Metode_Bayar` tidak diasumsikan sebagai metode pembayaran tertentu, melainkan diberi label `Tidak Tercatat`.
+3. **Identifikasi duplikat:** Duplikasi transaksi ditentukan berdasarkan kesamaan nilai `ID_Transaksi`. Baris dengan ID transaksi yang sama diperlakukan sebagai duplikat.
+4. **Standardisasi teks:** Perbedaan penulisan yang disebabkan oleh spasi dan variasi format nama dianggap sebagai ketidakkonsistenan data, bukan sebagai entitas yang berbeda.
+
+## 5. Keterbatasan Analisis
+
+1. **Cakupan waktu:** Data hanya mencakup periode tertentu dan merupakan data rekaan. Oleh karena itu, pola yang ditemukan belum dapat dianggap mewakili kondisi penjualan sepanjang tahun atau kondisi bisnis nyata.
 2. **Preferensi metode pembayaran:** Selisih jumlah transaksi antar-metode pembayaran relatif kecil, yaitu QRIS sebanyak 53 transaksi, Transfer 52 transaksi, dan Tunai 48 transaksi. Perbedaan ini belum cukup kuat untuk menyimpulkan adanya preferensi pelanggan terhadap metode pembayaran tertentu.
+3. **Analisis tren harian:** Analisis hanya mencakup satu bulan sehingga belum cukup untuk menyimpulkan pola penjualan berdasarkan hari secara konsisten.
+4. **Perbandingan mingguan:** Pembagian minggu pada Maret tidak seluruhnya memiliki rentang hari yang sama. Minggu ke-9 dan ke-14 hanya mencakup sebagian hari sehingga perbandingan dengan minggu penuh perlu dilakukan secara hati-hati.
+5. **Hubungan diskon dan profitabilitas:** Peningkatan diskon yang terjadi bersamaan dengan kenaikan transaksi dan penurunan profit belum membuktikan hubungan sebab-akibat. Diperlukan data tambahan mengenai kampanye, biaya promosi, serta karakteristik transaksi untuk menguji hubungan tersebut.
+6. **Keterbatasan data rekaan:** Seluruh temuan merupakan hasil simulasi berdasarkan data dummy sehingga tidak dapat digunakan sebagai bukti kondisi operasional bisnis yang sebenarnya.
