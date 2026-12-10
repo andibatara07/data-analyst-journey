@@ -43,7 +43,8 @@ Secara keseluruhan, tiga produk teratas menyumbang **49,9% dari total revenue**.
 
 | Kategori | Jumlah Transaksi | Revenue | Profit | Margin |
 |---|---:|---:|---:|---:|
-| ATK | 68 | Rp9.548.650 | - | 22,17% |
+| ATK | 68 | Rp9.548.650 | Rp2.116.650 | 22,17% |
+| Aksesori Komputer | 41 | Rp10.843.350 | Rp2.733.350 | 25,21% |
 | Elektronik | 46 | Rp14.849.500 | Rp3.904.500 | 26,29% |
 
 ATK memiliki jumlah transaksi terbanyak, yaitu 68 transaksi. Namun, kategori ini menghasilkan revenue paling kecil, yakni Rp9.548.650, serta margin terendah sebesar 22,17%.
